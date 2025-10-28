@@ -1,0 +1,14 @@
+train: C:/Users/K.SUJI PRIYA/OneDrive/Desktop/trafficdetection/datasets/custom/numberplate/train/images
+val: C:/Users/K.SUJI PRIYA/OneDrive/Desktop/trafficdetection/datasets/custom/numberplate/valid/images
+test: C:/Users/K.SUJI PRIYA/OneDrive/Desktop/trafficdetection/datasets/custom/numberplate/test/images
+
+nc: 1
+names: ['numberplate']
+
+
+roboflow:
+  workspace: suji-famik
+  project: numberplate-atdmk-u43jv
+  version: 1
+  license: Public Domain
+  url: https://universe.roboflow.com/suji-famik/numberplate-atdmk-u43jv/dataset/1

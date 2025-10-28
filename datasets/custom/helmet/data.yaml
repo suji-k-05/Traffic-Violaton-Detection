@@ -1,0 +1,22 @@
+train: ../datasets/custom/helmet/train/images
+val: ../datasets/custom/helmet/valid/images
+test: ../datasets/custom/helmet/test/images
+
+nc: 2
+names: ['WITHOUT_HELMET', 'WITH_HELMET']
+
+
+roboflow:
+  workspace: yolo-e71tm
+  project: helmet_without_helmet-h7xl0
+  version: 8
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/yolo-e71tm/helmet_without_helmet-h7xl0/dataset/8
+
+
+
+
+
+
+
+  

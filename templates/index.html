@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🚦 Traffic Violation Detection</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f4f6f9, #e6f0ff);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 20px 0;
+      font-size: 28px;
+      font-weight: bold;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    .hero {
+      background: url("https://img.icons8.com/external-flatart-icons-flat-flatarticons/64/000000/external-road-traffic-flatart-icons-flat-flatarticons.png") no-repeat center;
+      background-size: 80px;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .hero h1 {
+      color: #2c3e50;
+      font-size: 32px;
+    }
+    .container {
+      margin: 30px auto;
+      width: 90%;
+      max-width: 1100px;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    }
+    .upload-box {
+      border: 2px dashed #3498db;
+      border-radius: 12px;
+      padding: 30px;
+      background: #f9fcff;
+      transition: 0.3s;
+    }
+    .upload-box:hover {
+      background: #eaf5ff;
+      transform: scale(1.02);
+    }
+    input[type="file"] {
+      margin: 15px 0;
+    }
+    button {
+      padding: 12px 24px;
+      background: #3498db;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #2980b9;
+      transform: translateY(-2px);
+    }
+    h2 {
+      color: #2c3e50;
+      margin-top: 30px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      padding: 14px;
+      text-align: center;
+    }
+    th {
+      background: #3498db;
+      color: white;
+      border-radius: 6px 6px 0 0;
+    }
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    .screenshot {
+      width: 220px;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+    .badge {
+      padding: 6px 12px;
+      border-radius: 20px;
+      color: white;
+      font-weight: bold;
+    }
+    .badge.helmet { background: #e74c3c; }
+    .badge.speed { background: #f39c12; }
+    .badge.safe { background: #27ae60; }
+    .rules {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .rule-card {
+      background: #fdfdfd;
+      border-left: 6px solid #3498db;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: left;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .rule-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .rule-card h3 {
+      margin: 0;
+      color: #2c3e50;
+    }
+    .rule-card p {
+      margin-top: 8px;
+      color: #555;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>🚦 Smart Traffic Violation Detection</header>
+
+  <div class="hero">
+    <h1>Stay Safe. Follow Traffic Rules.</h1>
+    <p>Upload a video to detect violations.</p>
+  </div>
+
+  <div class="container">
+    <h2>Upload Video</h2>
+    <div class="upload-box">
+      <form action="/upload" method="post" enctype="multipart/form-data">
+        <input type="file" name="video" accept="video/*" required>
+        <br>
+        <button type="submit">Upload & Detect 🚘</button>
+      </form>
+    </div>
+
+    {% if results %}
+    <h2>Detection Results</h2>
+    <table>
+      <tr>
+        <th>Screenshot</th>
+        <th>Violation Type</th>
+        <th>Number Plate</th>
+      </tr>
+      {% for result in results %}
+      <tr>
+        <td><img src="{{ url_for('static', filename=result.screenshot) }}" class="screenshot"></td>
+        <td>
+          {% if result.violation_type == "Without Helmet" %}
+            <span class="badge helmet">🚨 {{ result.violation_type }}</span>
+          {% elif result.violation_type == "Overspeeding" %}
+            <span class="badge speed">⚡ {{ result.violation_type }}</span>
+          {% elif result.violation_type == "Triple Riding" %}
+            <span class="badge helmet">🏍️ {{ result.violation_type }}</span>
+          {% else %}
+            <span class="badge safe">✅ Safe</span>
+          {% endif %}
+        </td>
+        <td>
+          {% for p in result.plates %}
+            {% if p == "Plate Not Detected" %}
+              <span style="color:red;">Plate Not Detected</span>
+            {% else %}
+              <img src="{{ url_for('static', filename=p) }}" width="150">
+            {% endif %}
+          {% endfor %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+
+    <h2>🚧 Road Safety Do’s & Don’ts</h2>
+    <div class="rules">
+      <div class="rule-card">
+        <h3>✅ Wear Helmet</h3>
+        <p>Always wear a certified helmet for safety.</p>
+      </div>
+      <div class="rule-card">
+        <h3>✅ Follow Speed Limits</h3>
+        <p>Drive within legal speed limits to avoid accidents.</p>
+      </div>
+      <div class="rule-card">
+        <h3>❌ Don’t Drink & Drive</h3>
+        <p>Driving under the influence is dangerous & punishable.</p>
+      </div>
+      <div class="rule-card">
+        <h3>❌ Don’t Use Phone</h3>
+        <p>Avoid distractions while driving to stay focused.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

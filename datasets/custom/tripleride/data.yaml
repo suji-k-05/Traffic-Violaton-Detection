@@ -1,0 +1,14 @@
+train: C:/Users/K.SUJI PRIYA/OneDrive/Desktop/trafficdetection/datasets/custom/tripleride/train/images
+val: C:/Users/K.SUJI PRIYA/OneDrive/Desktop/trafficdetection/datasets/custom/tripleride/valid/images
+test: C:/Users/K.SUJI PRIYA/OneDrive/Desktop/trafficdetection/datasets/custom/tripleride/test/images
+
+nc: 1
+names: ['triple-ride']
+
+
+roboflow:
+  workspace: suji-famik
+  project: triple-bike-eez79-efyis
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/suji-famik/triple-bike-eez79-efyis/dataset/1

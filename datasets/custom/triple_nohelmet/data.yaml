@@ -1,0 +1,13 @@
+train: C:/Users/K.SUJI PRIYA/OneDrive/Desktop/trafficdetection/datasets/custom/triple_nohelmet/train/images
+val:   C:/Users/K.SUJI PRIYA/OneDrive/Desktop/trafficdetection/datasets/custom/triple_nohelmet/valid/images
+test:  C:/Users/K.SUJI PRIYA/OneDrive/Desktop/trafficdetection/datasets/custom/triple_nohelmet/test/images
+
+nc: 5
+names: ['No_helmet', 'cell_phone', 'motor_cycle', 'person', 'triple_riding']
+
+roboflow:
+  workspace: suji-famik
+  project: triple-riding-detection-pniom-gr3m6
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/suji-famik/triple-riding-detection-pniom-gr3m6/dataset/1
